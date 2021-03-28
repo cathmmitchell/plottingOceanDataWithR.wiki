@@ -1,0 +1,94 @@
+---
+title: "Untitled"
+output: github_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+This file needs to be rewritten for the wiki - just copied from early draft of the tutorial
+
+We first need to load the `tidyverse` library:
+
+```{r}
+library(tidyverse)
+```
+
+and the data:
+
+```{r}
+fieldData <- read_csv('DamariscottaRiverData.csv')
+```
+
+
+
+# 4. Interpolating and visualizing data
+
+The approach in previous section works well when your data are consistent in terms of the variables you want to compare. For the data we plotted above, there were five different cruises, and on each cruise, data was collected at the same four locations. We had data for every cruise and station. If we'd been missing data at one of the stations on one of the cruises, we'd just have a blank part on the plots we made. But what if we were missing a lot of data - would the above approach still be a good way to visualize our data?
+
+To dig into this a bit further, let's consider how chlorophyll fluorescence varies by depth at each station *for one cruise*.
+
+We need to do a bit of data manipulation again to create a data frame we'll use for plotting. In this case, we're going to have station on the x-axis and depth on the y-axis, and we'll consider the cruise that took place on September 8th 2016.
+
+```{r}
+cruiseData <- filter(fieldData, date==20160908)
+```
+
+We now have a data frame that includes columns for depth, station and chlorophyll fluorescence for just one cruise - so let's use the same approach as before to create a contour plot:
+
+```{r, fig.height = 5, fig.width=8}
+ggplot(cruiseData,aes(x=station,y=depth_m)) +
+  geom_contour_filled(aes(z=fluorescence_mg_m3)) +
+  geom_point() +
+  labs(fill='surface chlorophyll fluorescence (mg m^-3)') +
+  scale_y_reverse() +
+  theme(panel.background = element_rect(fill = "white", colour = "white"))
+```
+
+We end up with no contours! What's going on here? To draw the contours, R needs the y values need to all be at the same intervals (similarly for the x values). For our data, the depths at each station are irregular and different from each other:
+
+
+```{r, fig.height = 4, fig.width=5}
+ggplot(cruiseData, aes(x=fluorescence_mg_m3, y=depth_m, color = factor(station))) +
+  geom_point() +
+  labs(color='Station') +
+  ylim(5,1) + xlim(3,9)
+```
+
+[example of a different type of data you might want to do this on??]
+
+So we need to sort the depth data onto a regular grid - to do this we will need to group the data into depth bins (or depth ranges) and then calculate the mean for each depth bin. Let's bin our data into 1 m intervals. Again, we're making a decision here based on our particular data set and situation, this could be different for you.
+
+We are going to use a very similar process to earlier (when we considered surface chlorophyll fluorescence on all cruises in 2016).
+
+1. Round the depths to the nearest meter and include as column in the data frame (use `mutate`)
+2. Separate the data into depth bin and station groups (use `group_by`)
+3. Take the average for each group of data (use `summarize`)
+
+```{r}
+binned <- cruiseData %>% mutate(depthBin = round(depth_m)) %>% group_by(station,depthBin) %>% summarize(av_fluor = mean(fluorescence_mg_m3))
+
+head(binned)
+```
+
+We've now got a data frame like we had before - let's try `geom_contour_filled` again:
+
+```{r, fig.height = 5, fig.width=8}
+ggplot(binned,aes(x=station,y=depthBin)) +
+  geom_contour_filled(aes(z=av_fluor)) +
+  geom_point() +
+  labs(fill='surface chlorophyll fluorescence (mg m^-3)') +
+  scale_y_reverse()
+```
+
+This looks better, but what this plotting function doesn't do is interpolate data between missing data points. We know we have data at station 4 below 50 m that isn't represented in this plot. Can we use a different function to show those data too?
+
+```{r, fig.height = 5, fig.width=8}
+ggplot(binned,aes(x=station,y=depthBin)) +
+  geom_tile(aes(fill=av_fluor)) +
+  scale_fill_continuous() +
+  labs(fill='surface chlorophyll fluorescence (mg m^-3)') +
+  scale_y_reverse()
+```
+
+All the data are visualized when we plot the data this way.

@@ -52,7 +52,7 @@ format(datetimes, "the epoch will start on %Y-%m-%dT%H:%M:%S %Z or shortly there
 
 ## The [lubridate](https://CRAN.R-project.org/package=lubridate) package
 
-The lubridate](https://CRAN.R-project.org/package=lubridate) makes working with date am time formatting (input and output) very easy. It's part of the [tidyverse](https://www.tidyverse.org/) Be sure to check out it's [tutorial page](https://lubridate.tidyverse.org/).
+The [lubridate](https://CRAN.R-project.org/package=lubridate) makes working with date am time formatting (input and output) very easy. It's part of the [tidyverse](https://www.tidyverse.org/) Be sure to check out it's [tutorial page](https://lubridate.tidyverse.org/).
 
 `lubridate` has many tools available, but one that is often helpful is easy formatting into ISO_8601 format.
 

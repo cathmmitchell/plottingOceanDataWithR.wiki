@@ -38,13 +38,13 @@ So, format the date using combinations of the codes.
 format(dates, "%B %d, %Y")
 ```
 
-    ## [1] "December 28, 1995" "March 26, 2021"
+    ## [1] "December 28, 1995" "March 27, 2021"
 
 ``` r
 format(dates, "%Y/%m/%d")
 ```
 
-    ## [1] "1995/12/28" "2021/03/26"
+    ## [1] "1995/12/28" "2021/03/27"
 
 And with date time you can add `%H`, `%M`, `%S` and `%Z` into the mix.
 There’s a lot of other formats available, see `?strftime` for examples.
@@ -54,18 +54,18 @@ You can add in leteral text, too.
 format(datetimes, "%b %d, %Y @ %H:%M:%S")
 ```
 
-    ## [1] "Dec 28, 1995 @ 17:05:00" "Mar 26, 2021 @ 11:13:13"
+    ## [1] "Dec 28, 1995 @ 17:05:00" "Mar 27, 2021 @ 13:42:45"
 
 ``` r
 format(datetimes, "the epoch will start on %Y-%m-%dT%H:%M:%S %Z or shortly thereafter")
 ```
 
     ## [1] "the epoch will start on 1995-12-28T17:05:00 EST or shortly thereafter"
-    ## [2] "the epoch will start on 2021-03-26T11:13:13 EDT or shortly thereafter"
+    ## [2] "the epoch will start on 2021-03-27T13:42:45 EDT or shortly thereafter"
 
 ## The [lubridate](https://CRAN.R-project.org/package=lubridate) package
 
-The lubridate\](<https://CRAN.R-project.org/package=lubridate>) makes
+The [lubridate](https://CRAN.R-project.org/package=lubridate) makes
 working with date am time formatting (input and output) very easy. It’s
 part of the [tidyverse](https://www.tidyverse.org/) Be sure to check out
 it’s [tutorial page](https://lubridate.tidyverse.org/).
@@ -77,7 +77,7 @@ easy formatting into ISO\_8601 format.
 lubridate::format_ISO8601(datetimes)
 ```
 
-    ## [1] "1995-12-28T17:05:00" "2021-03-26T11:13:13"
+    ## [1] "1995-12-28T17:05:00" "2021-03-27T13:42:45"
 
 ## Formatting for [ggplot2](https://CRAN.R-project.org/package=ggplot2)
 
