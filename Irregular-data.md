@@ -1,8 +1,8 @@
-Untitled
+Contour plotting with irregular data
 ================
 
-This file needs to be rewritten for the wiki - just copied from early
-draft of the tutorial
+**NOTE: This file has been copied from early
+draft of the tutorial and still needs edited slightly to be fully stand-alone.**
 
 We first need to load the `tidyverse` library:
 
@@ -46,7 +46,7 @@ fieldData <- read_csv('DamariscottaRiverData.csv')
     ##   latitude = col_double()
     ## )
 
-# 4. Interpolating and visualizing data
+# Interpolating and visualizing data
 
 The approach in previous section works well when your data are
 consistent in terms of the variables you want to compare. For the data
@@ -106,7 +106,6 @@ ggplot(cruiseData, aes(x=fluorescence_mg_m3, y=depth_m, color = factor(station))
 
 ![](Irregular-data_files/figure-gfm/unnamed-chunk-5-1.png)<!-- -->
 
-\[example of a different type of data you might want to do this on??\]
 
 So we need to sort the depth data onto a regular grid - to do this we
 will need to group the data into depth bins (or depth ranges) and then
