@@ -330,6 +330,7 @@ ggplot(chldata2016,aes(x=date,y=station)) +
 ```
 
 ![](x-ticks-and-x-tick-labels_files/figure-gfm/unnamed-chunk-13-1.png)<!-- -->
+
 We could even change how these labels are shown if we wanted:
 
 ``` r
