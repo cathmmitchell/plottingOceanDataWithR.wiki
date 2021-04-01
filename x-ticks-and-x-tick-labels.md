@@ -235,7 +235,7 @@ ggplot(chldata2016,aes(x=date,y=station)) +
 
 ![](x-ticks-and-x-tick-labels_files/figure-gfm/unnamed-chunk-9-1.png)<!-- -->
 
-Great - our ticks have come out in the correct place, but now the labels
+Great. Our ticks have come out in the correct place, but now the labels
 overlap because they are so close. Can we do something about that? Yes!
 
 ``` r
