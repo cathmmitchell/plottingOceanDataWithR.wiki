@@ -1,18 +1,19 @@
 x-tick and x-tick label positions
 ================
 
-# x-ticks and x-tick label positions
-
 Sometimes we want to manually set the positions of the x-ticks and the
 x-tick labels of a figure, rather than use the default values selected
-by `ggplot`. Let’s take a look at an example from the tutorial: plotting
+by `ggplot`. 
+
+Let’s take a look at an example from the tutorial: plotting
 the surface chlorophyll fluorescence data for 2016 by cruise and station
 (for a full explanation of the data manipulation steps in this example
 check out [this part of the
 tutorial](https://github.com/cathmmitchell/plottingOceanDataWithR/blob/main/plottingOceanDataWithR.md#visualizing-relationships-between-multiple-variables)).
 
 There are a few different ways to do this depending on the x-axis data
-type. We’re going to look at a couple of those.
+type. We’re going to look at a couple of those. But first we need to initialize our 
+session by loading the relevant libraries and importing our data.
 
 ## Initialize session
 
@@ -68,6 +69,8 @@ fieldData <- read_csv('DamariscottaRiverData.csv')
     ##   oxygenSaturation_percent = col_double(),
     ##   latitude = col_double()
     ## )
+
+Now we are ready to set our x-ticks for different data types on the x-axis.
 
 # If your axis data are dates: `scale_x_date()`
 
