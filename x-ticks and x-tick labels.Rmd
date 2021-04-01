@@ -1,0 +1,164 @@
+---
+title: "x-tick and x-tick label positions"
+output: 
+  github_document: default
+---
+
+# x-ticks and x-tick label positions
+
+Sometimes we want to manually set the positions of the x-ticks and the x-tick labels of a figure, rather than use the default values selected by `ggplot`. Let's take a look at an example from the tutorial: plotting the surface chlorophyll fluorescence data for 2016 by cruise and station (for a full explanation of the data manipulation steps in this example check out [this part of the tutorial](https://github.com/cathmmitchell/plottingOceanDataWithR/blob/main/plottingOceanDataWithR.md#visualizing-relationships-between-multiple-variables)).
+
+There are a few different ways to do this depending on the x-axis data type. We're going to look at a couple of those. 
+
+## Initialize session
+
+Let's import the `tidyverse` and `lubridate`:
+
+```{r}
+library(tidyverse)
+library(lubridate)
+```
+
+and read the data into a data frame:
+
+```{r}
+fieldData <- read_csv('DamariscottaRiverData.csv')
+```
+
+# If your axis data are dates: `scale_x_date()`
+
+## Data Manipulation
+
+Creating a data frame which contains latitudes, date (as date objects) and surface chlorophyll fluorescence data: 
+
+```{r}
+chldata2016 <- fieldData %>% mutate(rdate = ymd(date)) %>% filter(year == 2016, depth_m < 2) %>% group_by(station,rdate) %>% summarize(surf_chl = mean(fluorescence_mg_m3))
+
+structure(chldata2016)
+```
+
+## Visualizing data using a contour plot
+
+We can visualize this using a contour plot (`geom_contour_filled()`):
+
+```{r, fig.height = 5, fig.width=8}
+ggplot(chldata2016,aes(x=rdate,y=station)) +
+  geom_contour_filled(aes(z=surf_chl)) +
+  geom_point() 
+```
+
+But, in this case, the x-ticks and x-tick labels don't align with where our cruise dates are. Can we fix this?
+
+## Set the x-ticks and labels
+
+If we know what x-tick positions we want, we could specify them in a call to `scale_x_date()`. Recall to get a list of the cruise dates we can use `unique`:
+
+```{r}
+unique(chldata2016$rdate)
+```
+So we can use this in our call to `scale_x_date()`:
+
+```{r, fig.height = 5, fig.width=8}
+ggplot(chldata2016,aes(x=rdate,y=station)) +
+  geom_contour_filled(aes(z=surf_chl)) +
+  geom_point() +
+  scale_x_date(breaks=unique(chldata2016$rdate))
+```
+
+Great - our xticks and labels now align with our data points. We could have specified our labels separately, but R does a good job in this case of automatically naming based on where we want our ticks to be.
+
+# If your axis data are continuous numbers: `scale_x_continuous`
+
+In this case, we are going to keep the dates in their raw format as numeric objects of the form yyyymmdd. Note, this means the spacing of the data points along the x-axis will be weird (as was pointed out in the [main tutorial](https://github.com/cathmmitchell/plottingOceanDataWithR/blob/main/plottingOceanDataWithR.md#dates)) - but for now, what we care about is aligning the ticks with those points.
+
+## Data Manipulation
+
+```{r}
+chldata2016 <- fieldData %>% filter(year == 2016, depth_m < 2) %>% group_by(station,date) %>% summarize(surf_chl = mean(fluorescence_mg_m3))
+
+structure(chldata2016)
+```
+
+We can see our dates are `<dbl>` or "doubles" - which are just numbers.
+
+## Visualizing data using a contour plot
+
+We can visualize this using a contour plot (`geom_contour_filled()`):
+
+```{r, fig.height = 5, fig.width=8}
+ggplot(chldata2016,aes(x=date,y=station)) +
+  geom_contour_filled(aes(z=surf_chl)) +
+  geom_point() 
+```
+
+As mentioned earlier, the x-spacing is all wrong, but let's ignore that for now.
+
+## Set the x-ticks and labels
+
+For this plot, our x-axis is numeric i.e. it is a continuous number scale. So here we have to use `scale_x_continuous()` to set our x-tick positions and labels.
+
+```{r, fig.height = 5, fig.width=8}
+ggplot(chldata2016,aes(x=date,y=station)) +
+  geom_contour_filled(aes(z=surf_chl)) +
+  geom_point() +
+  scale_x_continuous(breaks=unique(chldata2016$date))
+```
+
+Great - our ticks have come out in the correct place, but now the labels overlap because they are so close. Can we do something about that? Yes!
+
+```{r, fig.height = 5, fig.width=8}
+ggplot(chldata2016,aes(x=date,y=station)) +
+  geom_contour_filled(aes(z=surf_chl)) +
+  geom_point() +
+  scale_x_continuous(breaks=unique(chldata2016$date)) +
+  theme(axis.text.x = element_text(angle = 90))
+```
+
+# If your axis data are discrete numbers: `scale_x_discrete`
+
+In this case, we are going to set our x-axis to be factors i.e. discrete values that could be anything. We're still going to plot date on the x-axis, but we'll convert it to a factor, so even though it might look like a number - it is not.
+
+## Data Manipulation
+
+Note we are converting the date column to factors in the below (compared to the earlier data manipulation steps):
+
+```{r}
+chldata2016 <- fieldData %>% filter(year == 2016, depth_m < 2) %>% group_by(station,date) %>% summarize(surf_chl = mean(fluorescence_mg_m3))
+
+chldata2016$date <- factor(chldata2016$date)
+
+structure(chldata2016)
+```
+
+Here we can see the dates are saved as factors.
+
+## Visualizing data using a scatter plot
+
+Because our dates are now factors, we can't interpolate between the dates, so `geom_contour_filled` won't work (because it's interpolating data behind the scenes). 
+
+In this case, we'll just plot the data points:
+
+```{r, fig.height = 5, fig.width=8}
+ggplot(chldata2016,aes(x=date,y=station)) +
+  geom_point() 
+```
+
+Here we've already got our x-ticks in the right place! Wooo! But maybe we want to only have some of the ticks. How would we do that?
+
+## Set the x-ticks and labels
+
+Because our dates are now factors, we have to use `scale_x_discrete()` to set our x-tick positions and labels. Let's just show the 1st, 3rd and 5th x-ticks - here we're going to type them out manually.
+
+```{r, fig.height = 5, fig.width=8}
+ggplot(chldata2016,aes(x=date,y=station)) +
+  geom_point() +
+  scale_x_discrete(breaks=c(20160908, 20161004, 20161101))
+```
+We could even change how these labels are shown if we wanted:
+
+```{r, fig.height = 5, fig.width=8}
+ggplot(chldata2016,aes(x=date,y=station)) +
+  geom_point() +
+  scale_x_discrete(breaks=c(20160908, 20161004, 20161101),
+                   labels = c('09-08-2016', '10-04-2016', '11-01-2016'))
+```
