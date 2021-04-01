@@ -162,8 +162,8 @@ In this case, we are going to keep the dates in their raw format as
 numeric objects of the form yyyymmdd. Note, this means the spacing of
 the data points along the x-axis will be weird (as was pointed out in
 the [main
-tutorial](https://github.com/cathmmitchell/plottingOceanDataWithR/blob/main/plottingOceanDataWithR.md#dates))
-- but for now, what we care about is aligning the ticks with those
+tutorial](https://github.com/cathmmitchell/plottingOceanDataWithR/blob/main/plottingOceanDataWithR.md#dates)),
+but for now, what we care about is aligning the ticks with those
 points.
 
 ## Data Manipulation
